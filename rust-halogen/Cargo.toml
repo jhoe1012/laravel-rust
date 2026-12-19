@@ -10,6 +10,8 @@ publish = false
 name = "app"
 
 [dependencies]
+halogen = "0.4.1"
+halogen-react = "0.4.1"
 laravel-rust = { version = "0.4", features = ["database-postgres", "redis", "sqs"] }
 mimalloc = "0.1"
 serde = { version = "1", features = ["derive"] }
@@ -24,3 +26,6 @@ debug = "line-tables-only"
 
 [profile.dev.package."*"]
 debug = false
+
+[dev-dependencies]
+halogen = { version = "0.4.1", features = ["contract-checks"] }
