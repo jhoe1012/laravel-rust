@@ -1,4 +1,6 @@
+mod catalog;
 mod team;
+pub use catalog::catalog;
 pub use team::team;
 
 use laravel::db::seeder;
@@ -10,6 +12,7 @@ use crate::models::User;
 pub async fn database() -> laravel::Result<()> {
     // User::factory().count(10).create().await?;
     team().await?;
+    catalog().await?;
 
     create!(User::factory() {
         name: "Test User",

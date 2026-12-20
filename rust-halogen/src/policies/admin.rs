@@ -1,5 +1,5 @@
 use laravel::auth::policy;
-use laravel::config::app::Environment;
+// use laravel::config::app::Environment;
 
 use crate::models::User;
 
@@ -9,7 +9,7 @@ pub struct AdminPolicy;
 /// Replace it with your own rule, such as an `is_admin` column.
 #[policy]
 impl AdminPolicy {
-    pub fn view_panel(user: &User) -> bool {
+    pub fn view_panel(_user: &User) -> bool {
         true
         // matches!(laravel::config().app.env, Environment::Local | Environment::Testing)
         //     && user.email_verified_at.is_some()

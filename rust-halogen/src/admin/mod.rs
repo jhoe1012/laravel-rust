@@ -1,10 +1,15 @@
 pub mod dashboard;
 pub mod resources;
 
-use halogen::Panel;
+use halogen::{Icon, NavigationGroup, Panel};
 
 use crate::models::User;
 use crate::policies::AdminPolicy;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, halogen::HasLabel)]
+pub enum Department {
+    Catalog,
+}
 
 pub fn panel() -> Panel<User> {
     Panel::new(AdminPolicy::view_panel)
@@ -13,5 +18,8 @@ pub fn panel() -> Panel<User> {
         //     .dark_mode_brand_logo("/logo-dark.svg")
         //     .brand_logo_height("1.75rem")
         //     .favicon("/favicon.svg")
+        .navigation_groups([NavigationGroup::new(Department::Catalog).icon(Icon::Store)])
         .dashboard::<dashboard::AdminDashboard>()
+        .resource::<resources::ProductResource>()
+        .resource::<resources::CategoryResource>()
 }
