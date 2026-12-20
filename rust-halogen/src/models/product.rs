@@ -1,5 +1,5 @@
 use laravel::{
-    auth::policy,
+    auth::{Access, policy},
     db::Json,
     model::{BelongsTo, Faker, IntoCreate, create, factory, model},
     numeric::Decimal,
@@ -74,19 +74,28 @@ pub struct Product {
 /// Every member of the team keeps the catalog, until the next chapter narrows it.
 
 pub struct ProductPolicy;
+
 #[policy]
 impl ProductPolicy {
     pub fn view_any(_user: &User) -> bool {
         true
     }
-    pub fn create(_user: &User) -> bool {
-        true
+    pub fn create(user: &User) -> Access {
+        keeps_catalog(user)
     }
-    pub fn update(_user: &User, _product: &Product) -> bool {
-        true
+    pub fn update(user: &User, _product: &Product) -> Access {
+        keeps_catalog(user)
     }
-    pub fn delete(_user: &User, _product: &Product) -> bool {
-        true
+    pub fn delete(user: &User, _product: &Product) -> Access {
+        keeps_catalog(user)
+    }
+}
+
+pub fn keeps_catalog(user: &User) -> Access {
+    if user.is_admin() {
+        Access::allow()
+    } else {
+        Access::deny("Only an Admin can changes the catalog.")
     }
 }
 

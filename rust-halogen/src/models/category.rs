@@ -1,3 +1,4 @@
+use laravel::auth::Access;
 use laravel::str::Str;
 use laravel::{
     auth::policy,
@@ -5,7 +6,7 @@ use laravel::{
     time::Timestamp,
 };
 
-use crate::models::{Product, User};
+use crate::models::{Product, User, keeps_catalog};
 
 #[model]
 pub struct Category {
@@ -28,14 +29,14 @@ impl CategoryPolicy {
     pub fn view_any(_user: &User) -> bool {
         true
     }
-    pub fn create(_user: &User) -> bool {
-        true
+    pub fn create(user: &User) -> Access {
+        keeps_catalog(user)
     }
-    pub fn update(_user: &User, _category: &Category) -> bool {
-        true
+    pub fn update(user: &User, _category: &Category) -> Access {
+        keeps_catalog(user)
     }
-    pub fn delete(_user: &User, _category: &Category) -> bool {
-        true
+    pub fn delete(user: &User, _category: &Category) -> Access {
+        keeps_catalog(user)
     }
 }
 
