@@ -1,5 +1,7 @@
 mod category;
-mod products;
+mod customer;
+mod product;
 
 pub use category::CategoryResource;
-pub use products::ProductResource;
+pub use customer::CustormerResource;
+pub use product::ProductResource;
