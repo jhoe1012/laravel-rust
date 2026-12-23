@@ -1,0 +1,21 @@
+use laravel::db::Transaction;
+
+pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
+    tx.schema()
+        .create("orders", |table| {
+            table.id();
+            table.foreign_id("customer_id").constrained();
+            table.string("number").length(20).unique();
+            table.string("status").default("pending");
+            table.decimal("total", 10, 2);
+            table.string("shipping_country").length(100);
+            table.text("notes").nullable();
+            table.timestamp("placed_at");
+            table.timestamp("shipped_at").nullable();
+            table.timestamps();
+
+            table.index(["placed_at"]);
+            table.index(["status", "placed_at"]);
+        })
+        .await
+}

@@ -1,5 +1,6 @@
 mod category;
 mod customer;
+mod order;
 mod product;
 mod user;
 
